@@ -8,6 +8,7 @@ const valReward = document.getElementById('val-reward');
 const qTableBody = document.getElementById('q-table-body');
 const statusCircle = document.querySelector('.status-circle');
 const statusText = document.querySelector('.status-text');
+const btnStartBackend = document.getElementById('btn-start-backend');
 
 // Chart Setup
 const ctx = document.getElementById('bwChart').getContext('2d');
@@ -156,6 +157,34 @@ function setConnectionStatus(isConnected) {
         statusCircle.className = 'status-circle red';
     }
 }
+
+// Start Backend Logic
+btnStartBackend.addEventListener('click', async () => {
+    try {
+        btnStartBackend.disabled = true;
+        btnStartBackend.textContent = 'Starting...';
+        
+        const response = await fetch('http://localhost:5000/start-backend', {
+            method: 'POST'
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            btnStartBackend.textContent = 'Running';
+            btnStartBackend.classList.add('running');
+        } else {
+            alert('Error: ' + data.message);
+            btnStartBackend.disabled = false;
+            btnStartBackend.textContent = 'Start Backend';
+        }
+    } catch (error) {
+        console.error('Error starting backend:', error);
+        alert('Could not connect to Launcher. Make sure launcher.py is running on port 5000.');
+        btnStartBackend.disabled = false;
+        btnStartBackend.textContent = 'Start Backend';
+    }
+});
 
 // Initial fetch and polling
 fetchStats();
