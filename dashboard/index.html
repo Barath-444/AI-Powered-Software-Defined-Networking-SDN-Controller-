@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SDN Controller Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="logo">
+                <div class="pulse-dot"></div>
+                <h1>AI-Powered SDN Controller</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="status-text">Connected</span>
+                <div class="status-circle green"></div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Top Status Cards -->
+            <section class="cards-grid">
+                <div class="card">
+                    <h3>Network State</h3>
+                    <div class="value" id="val-state">--</div>
+                    <div class="subtitle">Congestion Status</div>
+                </div>
+                <div class="card">
+                    <h3>Throughput</h3>
+                    <div class="value"><span id="val-bw">0.00</span> <span class="unit">Mbps</span></div>
+                    <div class="subtitle">S1 &rarr; S2 Bandwidth</div>
+                </div>
+                <div class="card">
+                    <h3>Active Path</h3>
+                    <div class="value highlight" id="val-action">--</div>
+                    <div class="subtitle">Routing Decision</div>
+                </div>
+                <div class="card">
+                    <h3>Agent Reward</h3>
+                    <div class="value" id="val-reward">0</div>
+                    <div class="subtitle">Q-Learning Feedback</div>
+                </div>
+            </section>
+
+            <!-- Chart and Q-Table -->
+            <section class="main-content">
+                <div class="chart-container glass-panel">
+                    <h2>Live Bandwidth Monitoring</h2>
+                    <canvas id="bwChart"></canvas>
+                </div>
+
+                <div class="qtable-container glass-panel">
+                    <h2>Q-Learning Table</h2>
+                    <table id="q-table">
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>Path A (Q-Value)</th>
+                                <th>Path B (Q-Value)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="q-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
