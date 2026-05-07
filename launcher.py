@@ -28,10 +28,9 @@ def start_backend():
     try:
         # Start the ryu-manager in the background
         # We use Popen so it runs asynchronously without blocking the web server
-        # Note: on Windows ryu-manager might not be in PATH if not installed,
-        # but this script is meant to be run in the Linux environment where Ryu is installed.
+        # Updated to use the module call directly as per user environment
         ryu_process = subprocess.Popen(
-            ["ryu-manager", "ai_controller.py"],
+            ["python3", "-m", "ryu.cmd.manager", "ai_controller.py"],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             cwd=os.path.dirname(os.path.abspath(__file__))
